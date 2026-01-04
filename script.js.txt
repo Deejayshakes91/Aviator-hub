@@ -1,0 +1,119 @@
+const themeToggle = document.getElementById('themeToggle');
+
+// Check for saved theme preference on load
+if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light-theme');
+    themeToggle.checked = true;
+}
+
+themeToggle.onchange = (e) => {
+    if (e.target.checked) {
+        document.body.classList.add('light-theme');
+        localStorage.setItem('theme', 'light');
+    } else {
+        document.body.classList.remove('light-theme');
+        localStorage.setItem('theme', 'dark');
+    }
+};
+// Initialization
+let balance = parseFloat(localStorage.getItem('aviator_balance')) || 100.00;
+let history = JSON.parse(localStorage.getItem('aviator_history')) || [];
+let isFlying = false;
+let currentMult = 1.00;
+
+// UI Elements
+const multDisplay = document.getElementById('multiplier');
+const balanceDisplay = document.getElementById('balance');
+const historyDiv = document.getElementById('multiplier-history');
+
+// 1. Initial Load
+window.onload = () => {
+    balanceDisplay.innerText = balance.toFixed(2);
+    renderHistory();
+    setTimeout(() => {
+        document.getElementById('loading').style.display = 'none';
+    }, 2000);
+};
+
+// 2. Game Logic
+document.getElementById('nextBtn').onclick = () => {
+    isFlying = true;
+    currentMult = 1.00;
+    document.getElementById('nextBtn').classList.add('hidden');
+    document.getElementById('cashOut').classList.remove('hidden');
+    startFlight();
+};
+
+function startFlight() {
+    let crashPoint = (Math.random() * 5 + 1).toFixed(2);
+    let interval = setInterval(() => {
+        if (!isFlying) {
+            clearInterval(interval);
+            return;
+        }
+        currentMult += 0.01;
+        multDisplay.innerText = currentMult.toFixed(2) + "x";
+
+        if (currentMult >= crashPoint) {
+            clearInterval(interval);
+            gameOver(false);
+        }
+    }, 50);
+}
+
+function gameOver(wasCasheout) {
+    isFlying = false;
+    updateHistory(currentMult);
+    alert(wasCasheout ? "You Cashed Out!" : "CRASHED!");
+    location.reload();
+}
+
+// 3. Helper Functions
+function updateHistory(val) {
+    history.unshift(val.toFixed(2));
+    if (history.length > 5) history.pop();
+    localStorage.setItem('aviator_history', JSON.stringify(history));
+    localStorage.setItem('aviator_balance', balance);
+}
+
+function renderHistory() {
+    historyDiv.innerHTML = history.map(v => `<span class="h-item">${v}x</span>`).join('');
+}
+
+document.getElementById('resetBtn').onclick = () => {
+    localStorage.clear();
+    location.reload();
+};
+function startFlight() {
+    document.getElementById('engineSound').play(); // Start the engine sound
+    // ... rest of your code ...
+}
+function gameOver(wasCasheout) {
+    document.getElementById('engineSound').pause(); // Stop the engine
+    document.getElementById('engineSound').currentTime = 0; // Reset sound to start
+
+    if (wasCasheout) {
+        cashSound.play(); // Play "Cha-ching!"
+    } else {
+        crashSound.play(); // Play "Boom!"
+    }
+    // ... rest of your code ...
+}
+let soundEnabled = true;
+
+// Toggle Menu visibility
+document.getElementById('settingsBtn').onclick = () => {
+    document.getElementById('settingsMenu').classList.toggle('hidden');
+};
+
+// Listen for checkbox changes
+document.getElementById('soundToggle').onchange = (e) => {
+    soundEnabled = e.target.checked;
+};
+
+// Update your sound logic to check the variable
+function playEffect(sound) {
+    if (soundEnabled) {
+        sound.play();
+    }
+}
