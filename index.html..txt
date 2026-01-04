@@ -1,0 +1,54 @@
+<div id="settingsMenu" class="hidden">
+    <label>
+        <input type="checkbox" id="soundToggle" checked> Enable Sound
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" id="themeToggle"> Light Mode
+    </label>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Hub v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loading"><h1>LOADING AVIATOR...</h1></div>
+
+    <div class="container">
+        <div class="history-container">
+            <span>Last Rounds:</span>
+            <div id="multiplier-history"></div>
+        </div>
+
+        <div class="game-box">
+            <h1 id="multiplier">1.00x</h1>
+            <p>Wallet: $<span id="balance">100.00</span></p>
+            
+            <button id="nextBtn">BET & FLY</button>
+            <button id="cashOut" class="hidden">CASH OUT</button>
+            
+            <div class="controls">
+                <button id="shareBtn">📤 Share Score</button>
+                <button id="resetBtn">🔄 Reset Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<audio id="engineSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" loop></audio>
+const cashSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2017/2017-preview.mp3');
+const crashSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2536/2536-preview.mp3');
+<div class="settings-area">
+    <button id="settingsBtn" style="background:none; font-size: 20px;">⚙️ Settings</button>
+    <div id="settingsMenu" class="hidden" style="background: #1a262f; padding: 15px; border-radius: 8px;">
+        <label>
+            <input type="checkbox" id="soundToggle" checked> Enable Sound
+        </label>
+    </div>
+</div>
